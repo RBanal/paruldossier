@@ -7,15 +7,15 @@
 <meta name="claude:search" content="parul parol giant lantern lubenas novena magpaparul San Fernando Pampanga archive finding aid">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#ece2cb; --paper2:#e4d7b9; --card:#fbf7ec; --card2:#f6efdc;
   --ink:#1e1913; --ink2:#4a4135; --ink3:#7a6e5c; --rule:#c9b994;
-  --ox:#8b1e1e; --ox2:#b23a2a; --brass:#a9823a; --brass2:#d8b56a;
+  --ox:#ad4e1a; --ox2:#c2622e; --brass:#a9823a; --brass2:#d8b56a;
   --steel:#3b434a; --steel2:#525c64; --steel3:#6b767e; --steelHi:#8c979f;
   --blue:#3f5f7e; --lamp:#f3b33d; --green:#4f6b3a;
-  --serif:"EB Garamond",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,serif;--title:"Cinzel","Fraunces",serif; --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -244,6 +244,10 @@ details.m p{margin:0;padding:8px 12px 10px;font-size:13.5px;color:var(--ink2)}
 .tl2{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 @media(max-width:760px){.tl2{grid-template-columns:1fr 1fr}}
 .tl2{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.tl2{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tl2,.cards,.names,.contacts,.sg,.engage,.evrec{grid-template-columns:1fr}}
+body{overflow-x:clip}
+@media(max-width:700px){table.ledger{display:block;overflow-x:auto}}
 .tl2 .st{background:#fffdf6;border:1px solid #b9cbd8;padding:10px;position:relative}
 .tl2 .st .d{font-family:var(--mono);font-size:11px;color:var(--un)}
 .tl2 .st .t{font-family:var(--serif);font-size:17px;line-height:1.2;margin:3px 0}
@@ -301,7 +305,56 @@ details.m p{margin:0;padding:8px 12px 10px;font-size:13.5px;color:var(--ink2)}
 .lb button{background:none;border:1px solid #8a7d64;color:#fff;font-size:26px;width:44px;height:44px;cursor:pointer;border-radius:50%}
 .lb .lbx{position:absolute;top:16px;right:16px}
 
+/* ===== long-page layout (MAGDARAME pattern) ===== */
+html{scroll-padding-top:64px}
+body{background:#f3ede2;font-family:var(--sans)}
+h1,h2,.subh,.evt,.term,.namebox .v,.card h3,.step h3,.placecard h3{font-family:var(--serif)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px}
+.topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;padding:10px clamp(16px,4vw,40px);background:rgba(21,18,16,.95);color:#f3ede2;backdrop-filter:blur(6px);min-height:56px}
+.brand{font:700 17px var(--title);letter-spacing:.18em;color:#f3ede2;text-decoration:none;white-space:nowrap}
+.topnav nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.topnav nav a{color:#d9cfbf;text-decoration:none;font:13px var(--mono);padding:8px 8px;border-radius:4px}
+.topnav nav a:hover,.topnav nav a.on{color:#fff;background:rgba(255,255,255,.1)}
+.topnav nav a.on{box-shadow:inset 0 -2px 0 #e3a07a}
+.menu{display:none;margin-left:auto;background:none;border:1px solid #6a5f55;color:#f3ede2;font:14px var(--mono);padding:8px 12px;min-height:44px;border-radius:4px}
+@media(max-width:1060px){.menu{display:block}.topnav nav{display:none;position:absolute;top:100%;left:0;right:0;background:#151210;flex-direction:column;padding:8px 16px 16px}.topnav nav.open{display:flex}.topnav nav a{padding:12px 4px;font-size:15px}}
+/* hero: exactly one screen */
+.hero{position:relative;height:calc(100svh - 56px);min-height:520px;background:radial-gradient(ellipse at 70% 45%,#3a1d10 0%,#1a120d 55%,#0f0b08 100%);color:#f3ede2;overflow:hidden;display:flex;align-items:center}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;max-width:1240px;width:100%;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(16px,3vw,40px);align-items:center}
+.hk{font:clamp(11px,1.6vh,13px) var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#e3a07a;margin:0 0 1.2vh}
+.hero h1{font:700 clamp(30px,min(6.4vw,8.4vh),84px)/.95 var(--title);letter-spacing:.03em;margin:0 0 1.4vh;color:#f6efe3;text-wrap:balance}
+.hsub{font:italic 400 clamp(17px,min(2.4vw,3.2vh),30px)/1.2 var(--serif);color:#f0d6b8;margin:0 0 .8vh}
+.hby{font:clamp(12px,1.7vh,14px) var(--mono);color:#cbbca7;margin:0 0 1.8vh}
+.hlede{font:400 clamp(14px,min(1.3vw,2.1vh),17.5px)/1.5 var(--serif);color:#d9cfbf;max-width:56ch;margin:0 0 2vh}
+.hero .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:0 0 2vh;max-width:640px}
+.hero .stat{border-top:1.5px solid rgba(243,237,226,.45);padding-top:.7vh}
+.hero .stat b{color:#f6efe3;font:500 clamp(20px,min(2.4vw,3.6vh),34px)/1 var(--serif)}
+.hero .stat span{color:#bfb3a3;font-size:clamp(8.5px,1.25vh,10px);letter-spacing:.06em}
+.hcredit{display:flex;flex-wrap:wrap;gap:4px 22px;font:clamp(10.5px,1.5vh,12.5px) var(--mono);color:#bfb3a3;border-top:1px solid rgba(243,237,226,.25);padding-top:1.2vh;margin:0;max-width:640px}
+.hero-art{display:flex;justify-content:center}
+.hero-art svg{width:min(100%,62vh);height:auto;filter:drop-shadow(0 0 40px rgba(243,179,61,.35))}
+.cue{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:12px;color:#e3a07a;font:12.5px var(--mono);text-decoration:none;letter-spacing:.08em}
+.cue::after{content:" ↓";display:inline-block;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}.hero-art{position:absolute;right:-18vw;top:4vh;opacity:.32;z-index:-1;width:70vw}.hero .stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-height:640px){.hlede{display:none}}
+/* sections become full-width bands */
+#panels{display:block}
+#panels>.panel{display:block!important;animation:none;padding:clamp(48px,8vw,96px) clamp(16px,4vw,40px);border-top:1px solid rgba(0,0,0,.08)}
+#panels>.panel:nth-of-type(odd){background:#f3ede2}
+#panels>.panel:nth-of-type(even){background:#e8dfcf}
+#panels>.panel>.folder{max-width:1240px;margin:30px auto 0}
+.bandno{max-width:1240px;margin:0 auto;font:13px var(--mono);color:var(--ox);letter-spacing:.14em;text-transform:uppercase}
+.folder{background:linear-gradient(180deg,#efe2c4,#e9d8b2)}
+.folder:before{background:#efe2c4}
+footer{background:#151210;color:#d9cfbf;border-top:0;margin-top:0;padding:48px 0 60px}
+footer h4{color:#e3a07a}
+footer .wrap{max-width:1240px}
+.endcredit{margin-top:22px;font:13px var(--mono);color:#bfb3a3;border-top:1px solid rgba(243,237,226,.2);padding-top:14px;display:flex;flex-wrap:wrap;gap:6px 26px}
+
 @media (prefers-reduced-motion: reduce){
+  .cue::after{animation:none}
   .terms li{opacity:1!important;transform:none!important}
   .lineage .ln{stroke-dashoffset:0!important}
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -311,31 +364,30 @@ details.m p{margin:0;padding:8px 12px 10px;font-size:13.5px;color:var(--ink2)}
 </style>
 </head>
 <body>
-<header class="mast">
- <div class="wrap">
-  <div class="kicker">Finding aid · Iconopixel research archive · Coll. PRL-2024</div>
-  <h1>Pamangawang Parul A Maragul: <em>a search database of research in 2024 and 2025</em></h1>
-  <p class="byline">By Ruston Ocampo Banal Jr</p>
-  <p class="lede">A catalogue of the documents, people, places, materials and field photographs gathered for the study of the parul, the Lubenas novena procession and the giant lanterns of San Fernando, Pampanga.</p>
-  <dl class="meta">
-   <div><dt>Compiler</dt><dd>Ruston Ocampo Banal Jr.</dd></div>
-   <div><dt>Partners</dt><dd>ACTOP Pampanga · NCCA · UNACOM</dd></div>
-   <div><dt>Repositories</dt><dd>Google Drive · Google Photos</dd></div>
-   <div><dt>Date span of content</dt><dd>1746 – 2026</dd></div>
-   <div><dt>Arrangement</dt><dd>8 drawers · 8 document series</dd></div>
-  </dl>
-  <div class="stats" id="stats"></div>
- </div>
+<a class="skip" href="#panels">Skip to content</a>
+<header class="topnav" id="top">
+ <a class="brand" href="#hero">PARUL MARAGUL</a>
+ <button class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
+ <nav id="navlinks" aria-label="Sections"></nav>
 </header>
+<section class="hero" id="hero">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <div class="hero-in">
+  <div class="hero-txt">
+   <p class="hk">San Fernando · Pampanga · Philippines</p>
+   <h1>Pamangawang Parul A&nbsp;Maragul</h1>
+   <p class="hsub">A search database of research in 2024 and 2025</p>
+   <p class="hby">By Ruston Ocampo Banal Jr</p>
+   <p class="hlede">The documents, people, places, materials and field photographs behind the study of the parul, the Lubenas novena procession and the giant lanterns of San Fernando, and the nomination of giant lantern-making to UNESCO.</p>
+   <div class="stats" id="stats"></div>
+   <p class="hcredit"><span>Partners · ACTOP Pampanga · NCCA · UNACOM</span><span>Content 1746–2026</span></p>
+  </div>
+  <div class="hero-art" aria-hidden="true"><svg id="bigparol" viewBox="0 0 400 400"></svg></div>
+ </div>
+ <a class="cue" href="#p-unesco">Enter the database</a>
+</section>
 
-<section class="cabsec">
- <div class="wrap cabgrid">
-  <nav class="cabinet" aria-label="Archive drawers">
-   <div class="cabtop"><span>PRL-2024</span><span>Index cabinet</span></div>
-   <div id="drawers"></div>
-   <div class="cabfoot"><i></i><i></i></div>
-  </nav>
-  <main id="panels">
+<main id="panels">
 
 
    <section class="panel" id="p-unesco" aria-labelledby="h-unesco">
@@ -494,12 +546,10 @@ details.m p{margin:0;padding:8px 12px 10px;font-size:13.5px;color:var(--ink2)}
      <div class="tools"><input class="search" id="q-ph" type="search" placeholder="Search descriptions…" aria-label="Search photographs"><span id="grp-chips"></span></div>
      <div class="cards" id="ph-cards"></div>
      <button class="more" id="ph-more" hidden>Show more photographs</button>
-     <p class="note">Photo links open in Google Photos and work only when signed in as rustonbanaljunior@gmail.com. The full list is also in the Google Sheet "Lantern and Parol Photos, Dec 3-24 2024".</p>
+     <p class="note">Photo links open in Google Photos under the account rustonbanaljunior@gmail.com; they are private to that account, so others will see "Photo not found". The full list is also in the Google Sheet "Lantern and Parol Photos, Dec 3-24 2024".</p>
     </div>
    </section>
   </main>
- </div>
-</section>
 
 <footer>
  <div class="wrap">
@@ -510,6 +560,7 @@ details.m p{margin:0;padding:8px 12px 10px;font-size:13.5px;color:var(--ink2)}
    <li>Map positions are approximate and meant only to show relationships. Barangay points in the inset are schematic.</li>
    <li>Photographs were classified by eye. Items marked "To check" or "Screenshot" are uncertain or secondary.</li>
   </ol>
+  <div class="endcredit"><span>Pamangawang Parul A Maragul · A search database of research in 2024 and 2025</span><span>Compiled by Ruston Ocampo Banal Jr · Iconopixel Multimedia Production</span></div>
  </div>
 </footer>
 
@@ -674,16 +725,15 @@ countUp();
 
 /* ---------- drawers ---------- */
 const DRAWERS=[["unesco","★","UNESCO nomination dossier",5],["sources","I","Sources",SRC.items.length],["people","II","People",PEOPLE.length],["places","III","Places",Object.keys(PLACES).length],["materials","IV","Materials",LEDGER.length],["process","V","Process",10],["chron","VI","Chronology",CHRON.length],["photos","VII","Field photographs",PHOTOS.length]];
-$('#drawers').innerHTML=DRAWERS.map(d=>`<button class="drawer${d[1]==="★"?" special":""}" id="dr-${d[0]}" aria-controls="p-${d[0]}" aria-expanded="false"><span class="cnt">${d[3]}</span><span class="holder"><span class="label"><small>${d[1]==="★"?"Special dossier":"Drawer "+d[1]}</small><strong>${esc(d[2])}</strong></span><span class="pull" aria-hidden="true"></span></span></button>`).join('');
+const NAVLABEL={unesco:"Nomination",sources:"Sources",people:"People",places:"Places",materials:"Materials",process:"Process",chron:"Chronology",photos:"Photographs"};
+$('#navlinks').innerHTML=DRAWERS.map(d=>`<a href="#p-${d[0]}" data-k="${d[0]}">${esc(NAVLABEL[d[0]])}</a>`).join('');
+DRAWERS.forEach((d,i)=>{const sec=$('#p-'+d[0]);const n=document.createElement('div');n.className='bandno';n.textContent=(d[1]==='★'?'Special dossier':'Section '+d[1])+' · '+d[3]+' entries';sec.insertBefore(n,sec.firstChild)});
 const rendered={};
-function openDrawer(k,scroll){
- DRAWERS.forEach(d=>{const on=d[0]===k;$('#dr-'+d[0]).classList.toggle('open',on);$('#dr-'+d[0]).setAttribute('aria-expanded',on);$('#p-'+d[0]).classList.toggle('open',on)});
- if(!rendered[k]){({unesco:renderUnesco,sources:renderSources,people:renderPeople,places:renderMap,materials:renderParol,process:renderSteps,chron:renderChron,photos:renderPhotos})[k]();rendered[k]=1}
- else reveal('#p-'+k);
- if(scroll && innerWidth<900) $('#p-'+k).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
- try{history.replaceState(null,'','#'+k)}catch(e){}
-}
-DRAWERS.forEach(d=>$('#dr-'+d[0]).addEventListener('click',()=>openDrawer(d[0],true)));
+const RENDER={unesco:()=>renderUnesco(),sources:()=>renderSources(),people:()=>renderPeople(),places:()=>renderMap(),materials:()=>renderParol(),process:()=>renderSteps(),chron:()=>renderChron(),photos:()=>renderPhotos()};
+function ensure(k){if(!rendered[k]){rendered[k]=1;RENDER[k]()}}
+function openDrawer(k,scroll){ensure(k);if(scroll!==false)$('#p-'+k).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+$('.menu').addEventListener('click',()=>{const o=$('#navlinks').classList.toggle('open');$('.menu').setAttribute('aria-expanded',o)});
+$('#navlinks').addEventListener('click',e=>{if(e.target.closest('a')){$('#navlinks').classList.remove('open');$('.menu').setAttribute('aria-expanded',false)}});
 function reveal(scope){const els=document.querySelectorAll(scope+' .card:not(.in),'+scope+' .step:not(.in),'+scope+' .ev:not(.in)');els.forEach((e,i)=>{if(RM){e.classList.add('in');return}setTimeout(()=>e.classList.add('in'),Math.min(i,24)*35)})}
 
 /* ---------- sources ---------- */
@@ -819,7 +869,7 @@ function drawPhotos(){
  $('#daynote').textContent=phDay?`3–24 Dec · Dec ${phDay}, 2024: ${NOTES[phDay]||'No lantern items this day.'}`:`All days · ${list.length} items shown. Choose a bar to read one day.`;
  $('#ph-cards').innerHTML=list.length?list.slice(0,phN).map((p,i)=>`<article class="card pcard"><div class="no"><span>FP-${String(PHOTOS.indexOf(p)+1).padStart(3,'0')}</span><span>Dec ${p[0]} · ${esc(p[1])}</span></div>
  ${p[5]>=4?`<span class="stamp">${p[5]===4?'SCREENSHOT':'TO CHECK'}</span>`:''}<h3>${esc(p[3])}</h3><p>${esc(p[4])}</p>
- <div class="row"><span>${esc(MT[p[2]]||p[2])} · ${esc(GROUPS[p[5]])}</span><a class="open" href="https://photos.google.com/photo/${encodeURIComponent(p[6])}" target="_blank" rel="noopener">Open ↗</a></div><span class="hole"></span></article>`).join(''):'<p class="empty">No photographs match.</p>';
+ <div class="row"><span>${esc(MT[p[2]]||p[2])} · ${esc(GROUPS[p[5]])}</span><a class="open" href="https://photos.google.com/photo/${encodeURIComponent(p[6])}?authuser=rustonbanaljunior%40gmail.com" target="_blank" rel="noopener">Open ↗</a></div><span class="hole"></span></article>`).join(''):'<p class="empty">No photographs match.</p>';
  $('#ph-more').hidden=list.length<=phN;reveal('#p-photos');
 }
 
@@ -966,8 +1016,18 @@ function renderUnesco(){
 }
 
 /* ---------- boot ---------- */
-const start=(location.hash||'').slice(1);
-openDrawer(DRAWERS.some(d=>d[0]===start)?start:'unesco',false);
+DRAWERS.forEach(d=>ensure(d[0]));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id.slice(2);document.querySelectorAll('#navlinks a').forEach(a=>a.classList.toggle('on',a.dataset.k===id))}}),{rootMargin:'-45% 0px -50% 0px'});DRAWERS.forEach(d=>io.observe($('#p-'+d[0])))}
+const start=(location.hash||'').replace('#p-','').replace('#','');if(DRAWERS.some(d=>d[0]===start))setTimeout(()=>$('#p-'+start).scrollIntoView(),60);
+/* hero: big rotating parol + rotor lights + drifting stars */
+(function(){const svg=$('#bigparol');if(!svg)return;const c=200;let g='<defs><radialGradient id="hg"><stop offset="0" stop-color="#fff4c9"/><stop offset=".5" stop-color="#f3b33d" stop-opacity=".5"/><stop offset="1" stop-color="#f3b33d" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="198" fill="url(#hg)" opacity=".35"/><g class="spin">';
+ g+=`<path d="${starPath(c,c,16,196,168,0)}" fill="#ad4e1a" opacity=".85"/><circle cx="200" cy="200" r="165" fill="#3d1f12"/>`;
+ for(let r=0;r<3;r++){const rad=150-r*14,n=24-r*4;for(let i=0;i<n;i++){const a=i*2*Math.PI/n+(r*.13);g+=`<circle class="bulb" data-r="${r}" data-i="${i}" cx="${(c+rad*Math.sin(a)).toFixed(1)}" cy="${(c-rad*Math.cos(a)).toFixed(1)}" r="${5-r}" fill="#f3b33d"/>`}}
+ g+=`<path d="${starPath(c,c,8,112,50,0)}" fill="#b23a2a"/><path d="${starPath(c,c,8,92,48,Math.PI/8)}" fill="#7a1c18"/><circle cx="200" cy="200" r="44" fill="#d8a030"/><circle cx="200" cy="200" r="28" fill="#f3d27a"/><circle cx="200" cy="200" r="11" fill="#fff4c9"/></g>`;
+ svg.innerHTML=g;const bulbs=[...svg.querySelectorAll('.bulb')];const cols=['#f3b33d','#ff5d8f','#3fd18b','#48c6e8','#fff4c9'];
+ if(!RM){let t=0;setInterval(()=>{t++;bulbs.forEach(b=>{const r=+b.dataset.r,i=+b.dataset.i;const on=((i+t*(r+1))%6)<3;b.setAttribute('fill',on?cols[(t+r)%cols.length]:'#4a2a18')})},420)}
+ const cv=$('#sky'),cx=cv.getContext('2d');let W,H,st=[];const fit=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;st=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,v:Math.random()*.25+.05,p:Math.random()*6}))};fit();addEventListener('resize',fit);
+ const draw=t=>{cx.clearRect(0,0,W,H);st.forEach(s=>{const a=.35+.35*Math.sin(t/900+s.p);cx.fillStyle=`rgba(243,201,120,${a})`;cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill();if(!RM){s.y-=s.v;if(s.y<-4){s.y=H+4;s.x=Math.random()*W}}});if(!RM)requestAnimationFrame(draw)};requestAnimationFrame(draw)})();
 </script>
 </body>
 </html>
