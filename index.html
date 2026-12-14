@@ -361,6 +361,11 @@ footer .wrap{max-width:1240px}
   .card,.step,.ev{opacity:1!important;transform:none!important}
   .hist button i,.bar i{transform:none!important}
 }
+.rights{border:1.5px solid #8a1c1c;background:#fff7f3;padding:14px 18px;margin:14px 0 18px;border-radius:4px;font-size:14px;line-height:1.55;color:var(--ink,#222)}
+.rights .rk{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a1c1c;margin-bottom:4px}
+.rights b{color:#5a1010}.rights a{color:#8a1c1c}
+.rightsfull{border-top:1px solid rgba(0,0,0,.15);margin-top:22px;padding-top:16px}
+.rightsfull h4{margin-bottom:6px}.rightsfull li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -541,6 +546,7 @@ footer .wrap{max-width:1240px}
     <div class="folder" data-tab="Drawer VII · Field photographs">
      <div class="panelhead"><div><h2 id="h-photos">Field photographs, 3–24 Dec 2024</h2>
       <p class="scope">The season's photographs from Google Photos, catalogued one by one. Choose a day on the chart to read it, or filter by subject.</p></div></div>
+     <div class="rights" role="note" aria-label="Copyright notice"><div class="rk">© Copyright · All rights reserved</div>These photographs and videos are original works by photographer <b>Ruston Ocampo Banal Jr.</b>, made as research documentation in 2024. They can be viewed publicly, but <b>public access is not permission to use them</b>. Do not download, reproduce, publish or post them without written permission. Any permitted use must credit the photographer. Unauthorized use may be copyright infringement under Republic Act No. 8293. <a href="#rights">Read the full notice</a>.</div>
      <div class="hist" id="hist"></div><div class="histlab" id="histlab"></div>
      <div class="daynote" id="daynote" aria-live="polite"></div>
      <div class="tools"><input class="search" id="q-ph" type="search" placeholder="Search descriptions…" aria-label="Search photographs"><span id="grp-chips"></span></div>
@@ -560,7 +566,19 @@ footer .wrap{max-width:1240px}
    <li>Map positions are approximate and meant only to show relationships. Barangay points in the inset are schematic.</li>
    <li>Photographs were classified by eye. Items marked "To check" or "Screenshot" are uncertain or secondary.</li>
   </ol>
-  <div class="endcredit"><span>Pamangawang Parul A Maragul · A search database of research in 2024 and 2025</span><span>Compiled by Ruston Ocampo Banal Jr · Iconopixel Multimedia Production</span></div>
+  <div class="rightsfull" id="rights">
+  <h4>Copyright and terms of use</h4>
+  <ol>
+   <li><b>Ownership.</b> All photographs and videos in this database, and in the linked Google Photos album, are original works of photographer Ruston Ocampo Banal Jr., made in the course of the 2024–2025 research on the giant lantern (parul) tradition. © 2024–2026 Ruston Ocampo Banal Jr. All rights reserved.</li>
+   <li><b>Legal protection.</b> Photographic and audiovisual works are protected under Republic Act No. 8293, the Intellectual Property Code of the Philippines, as amended by Republic Act No. 10372 (Sec. 172). Protection begins when a work is created. It does not depend on registration, and publication online does not remove it.</li>
+   <li><b>Public access is not a licence.</b> The album is shared publicly so that the research can be viewed and checked. Viewing does not transfer or waive any right. Without prior written permission you may not download for reuse, copy, reproduce, publish, print, exhibit, broadcast or post these works on social media or any website. This includes use in theses, reports, presentations, publications, nomination dossiers, news and commercial material. You also may not edit, crop or alter them, remove credits or metadata, or use them to train AI systems.</li>
+   <li><b>Attribution.</b> The photographer has the moral right to be named as author (Sec. 193). Any permitted use must carry the credit line: <i>Photo: Ruston Ocampo Banal Jr., Pamangawang Parul A Maragul research archive (2024).</i> Crediting the photographer does not replace permission.</li>
+   <li><b>Research use.</b> The law allows limited fair use for criticism, comment, teaching, scholarship and research (Sec. 185), judged case by case and always with the author and source named. Any use beyond that requires written permission.</li>
+   <li><b>Infringement.</b> Using these works without permission may make the user liable for copyright infringement, with civil and criminal remedies available under Sections 216 and 217 of RA 8293.</li>
+   <li><b>Permissions and licensing.</b> Write to Ruston Ocampo Banal Jr. / Iconopixel Multimedia Production at <a href="mailto:iconopixel.info@gmail.com">iconopixel.info@gmail.com</a>, naming the photographs, the intended use and the publication.</li>
+  </ol>
+  </div>
+  <div class="endcredit"><span>Pamangawang Parul A Maragul · A search database of research in 2024 and 2025</span><span>Compiled by Ruston Ocampo Banal Jr · Iconopixel Multimedia Production · © 2024–2026 Ruston Ocampo Banal Jr. All rights reserved.</span></div>
  </div>
 </footer>
 
@@ -869,7 +887,7 @@ function drawPhotos(){
  $('#daynote').textContent=phDay?`3–24 Dec · Dec ${phDay}, 2024: ${NOTES[phDay]||'No lantern items this day.'}`:`All days · ${list.length} items shown. Choose a bar to read one day.`;
  $('#ph-cards').innerHTML=list.length?list.slice(0,phN).map((p,i)=>`<article class="card pcard"><div class="no"><span>FP-${String(PHOTOS.indexOf(p)+1).padStart(3,'0')}</span><span>Dec ${p[0]} · ${esc(p[1])}</span></div>
  ${p[5]>=4?`<span class="stamp">${p[5]===4?'SCREENSHOT':'TO CHECK'}</span>`:''}<h3>${esc(p[3])}</h3><p>${esc(p[4])}</p>
- <div class="row"><span>${esc(MT[p[2]]||p[2])} · ${esc(GROUPS[p[5]])}</span><a class="open" href="https://photos.google.com/share/AF1QipOj-uiHZm7CUVsPs3Au_o0nw-GUFkapm5ikEBOwRIAfGwY0r9BzPbx2ME9koQ-kRA/photo/${encodeURIComponent(p[7])}?key=ZExveDhjVzd5QTUzUUJvMThpajZZWktVTDBzbEtR" target="_blank" rel="noopener">Open ↗</a></div><span class="hole"></span></article>`).join(''):'<p class="empty">No photographs match.</p>';
+ <div class="row"><span>${esc(MT[p[2]]||p[2])} · ${esc(GROUPS[p[5]])}</span><a class="open" href="https://photos.google.com/share/AF1QipOj-uiHZm7CUVsPs3Au_o0nw-GUFkapm5ikEBOwRIAfGwY0r9BzPbx2ME9koQ-kRA/photo/${encodeURIComponent(p[7])}?key=ZExveDhjVzd5QTUzUUJvMThpajZZWktVTDBzbEtR" target="_blank" rel="noopener" title="© Ruston Ocampo Banal Jr. View only. Reuse needs written permission.">Open ↗</a></div><span class="hole"></span></article>`).join(''):'<p class="empty">No photographs match.</p>';
  $('#ph-more').hidden=list.length<=phN;reveal('#p-photos');
 }
 
