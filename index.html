@@ -366,6 +366,19 @@ footer .wrap{max-width:1240px}
 .rights b{color:#5a1010}.rights a{color:#8a1c1c}
 .rightsfull{border-top:1px solid rgba(0,0,0,.15);margin-top:22px;padding-top:16px}
 .rightsfull h4{margin-bottom:6px}.rightsfull li{margin:4px 0}
+.frame{flex-basis:170px}
+.frame .th{display:block;width:100%;height:118px;object-fit:cover;margin-top:8px;border:1px solid #3a3226;background:#000}
+.frame .n{font-size:16px;margin-top:6px}
+.framebig{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+.framebig img{width:100%;max-height:440px;object-fit:contain;background:#1e1913;border-radius:3px}
+@media(max-width:700px){.framebig{grid-template-columns:1fr}}
+.arch{background:#fffdf6;border:1px solid #b9cbd8;padding:14px 16px;margin:0 0 18px}
+.arch .hub{font-family:var(--serif);font-size:19px;line-height:1.25;display:inline-block;margin:2px 0 4px}
+.arch .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:10px}
+.arch .f{border:1px solid #cfd9e1;border-left:4px solid var(--un);padding:9px 11px;background:#fff}
+.arch .f a.t{font-family:var(--mono);font-size:12.5px;font-weight:600;word-break:break-word}
+.arch .f p{font-size:13px;margin:5px 0 0;color:var(--ink2)}
+.arch .f .sub{font-family:var(--mono);font-size:10.5px;color:var(--ink3);margin-top:5px}
 </style>
 </head>
 <body>
@@ -451,9 +464,14 @@ footer .wrap{max-width:1240px}
 
      <h3 class="subh">Event record · Stakeholders' consultation, August 2024</h3>
      <div class="evrec">
-      <div class="evtext" style="display:flex;flex-direction:column;justify-content:center;min-height:220px;text-align:center"><div class="kicker" style="color:var(--un)">Event photographs</div><p style="font-family:var(--serif);font-size:18px;margin:8px 0">Four photographs by ACTOP (11 August 2024) are kept in the private research archive.</p><p class="note">Certificate ceremony · group report-back · workshop table · session hall</p></div><div id="gal" hidden></div>
+      <div class="gal" id="gal">
+       <button class="ph big" data-i="0"><img src="img/aug2024-1.jpg" alt="Certificate handed over on stage before the workshop's title screen" loading="lazy"><span>01 · Certificate ceremony</span></button>
+       <button class="ph" data-i="1"><img src="img/aug2024-2.jpg" alt="A participant presents a manila-paper map of the lantern tradition with sticky-note headings" loading="lazy"><span>02 · Group report-back</span></button>
+       <button class="ph" data-i="2"><img src="img/aug2024-3.jpg" alt="Participants around a table writing sticky notes on manila paper, one at a laptop" loading="lazy"><span>03 · Workshop table</span></button>
+       <button class="ph" data-i="3"><img src="img/aug2024-4.jpg" alt="Two participants in the session hall" loading="lazy"><span>04 · In the session hall</span></button>
+      </div>
       <div class="evtext">
-       <div class="kicker" style="color:var(--un)">Photographed 11 August 2024 · photos by ACTOP</div>
+       <div class="kicker" style="color:var(--un)">Photographed 11 August 2024 · photos © ACTOP, shown with credit</div>
        <div class="evt">Stakeholders' Consultation &amp; Workshop on Safeguarding the Christmas Lantern Tradition of Pampanga</div>
        <p>Organised by the Arts, Culture &amp; Tourism Office of Pampanga (ACTOP), provincial government, with Board Member Winwin Garbo. ACTOP head Mike Castañeda convened it. The NCCA and Dr Ivan Henares, Secretary-General of the UNESCO National Commission of the Philippines, attended as observers.</p>
        <p>Lantern makers (magpaparul), cultural heritage advocates and tourism officers worked out together how to keep the tradition alive. The group maps on manila paper sort ideas under headings such as <i>community</i>, <i>cultural bearers</i>, <i>inventory</i>, <i>public consultation</i>, <i>threat</i> and <i>branding</i>.</p>
@@ -463,7 +481,7 @@ footer .wrap{max-width:1240px}
      <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" aria-label="Close">×</button><button class="lbp" aria-label="Previous">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lbn" aria-label="Next">›</button></div>
 
      <h3 class="subh">The ten nominated photographs</h3>
-     <p class="scope" style="margin-bottom:8px">Submitted with Form ICH-07-photo; they follow the build from design to finished lantern. Choose a frame.</p>
+     <p class="scope" style="margin-bottom:8px">Submitted with Form ICH-07-photo; they follow the build from design to finished lantern. Choose a frame to see it larger.</p>
      <div class="strip" id="strip"></div>
      <div class="framecap" id="framecap" aria-live="polite"></div>
 
@@ -483,6 +501,11 @@ footer .wrap{max-width:1240px}
     <div class="folder" data-tab="Drawer I · Sources">
      <div class="panelhead"><div><h2 id="h-sources">Sources</h2>
       <p class="scope">Every Drive record found under the searches <i>lantern, parol, parul, lubenas, novena</i> and <i>magpaparul</i>, arranged into eight series. Personal and unrelated files were left out.</p></div></div>
+     <div class="arch" id="central-archive"><div class="kicker" style="color:var(--un)">Central archive in Google Drive · master hub</div>
+      <a class="hub" href="https://drive.google.com/drive/folders/1WlWWMU7egdaa7ZidTPu6ktK5L-26-NLf" target="_blank" rel="noopener">Parul, Giant Lantern &amp; Lubenas Archive — Ruston Banal ↗</a>
+      <p style="margin:0;font-size:14px">The research files are now organized into six numbered folders under one master hub. Each title opens its folder. Unrelated heritage files and read-only folders owned by other collaborators stay in their original locations.</p>
+      <div class="grid"><div class="f"><a class="t" href="https://drive.google.com/drive/folders/1AEhE75k3Jma1jQrO8dRSmRDUGTDNJepc" target="_blank" rel="noopener">01_Research Dossiers, History & Lubenas Ethnography ↗</a><p>The Pampanga Parol dossier, the San Fernando UNESCO application, history and provenance documents, the PICHI nomination forms, parul-maker inventories and the Lubenas essays.</p><div class="sub">Dossier on Pampanga's Parol Tradition · San Fernando UNESCO Application: The Art of the Giant Lantern · History and Provenance of Parul Making · Inventory of Parul Makers · Lubenas: Where the Stars of the Christmas Capital Come From · ICH-07-photo forms · Consent Materials (compiled)</div></div><div class="f"><a class="t" href="https://drive.google.com/drive/folders/10ms8PmsQBfMmTCA0g3hTEKGxavAhHH5p" target="_blank" rel="noopener">02_Workshop & Craft Documentation Photo Series ↗</a><p>Sixteen photo archives grouped by artisan, barangay or town, and festival context.</p><div class="sub">Giant Lantern Workshop Process (Dec 2024, NCCA/ICH) · GLF craft archives: San Nicolas, Dolores, Sta. Lucia, Telebastagan, Calulut · Ligligan Parul (Robinsons Starmills) · Lubenas & traditional parul: Mabalacat, Sta. Ana, Magalang, Angeles City, Mexico</div></div><div class="f"><a class="t" href="https://drive.google.com/drive/folders/1r-vgT0eZl2aFZLjW6EL7zxNhjoOTv83Q" target="_blank" rel="noopener">03_Magpaparul Oral History, Transcripts & Audio ↗</a><p>Raw and edited interview transcripts in town and artisan sub-folders, with the raw MP3 recordings and the Tagalog translation audio.</p><div class="sub">San Fernando Master Artisans & Specialists · Angeles City (Rene Calma) · Sto. Tomas / San Matias (Fr. Ronnie Cao) · Magalang · Mexico (Michael Nuqui) · Raw Field Interview Audio (MP3) · Transcription & Translation Template</div></div><div class="f"><a class="t" href="https://drive.google.com/drive/folders/1GsPhjFzXdVHJsdIH7fXc0UvQsL6G7W4-" target="_blank" rel="noopener">04_Video Documentary & Consent Materials ↗</a><p>The Parul Documentary (Google Vids), the Pamangawang Parul a Maragul video with subtitles, and the consent videos.</p><div class="sub">Parul Documentary (Google Vids) · Pamangawang Parul a Maragul_April 05.mp4 (+ .srt) · Giant Lantern Making Consent Videos.mov</div></div><div class="f"><a class="t" href="https://drive.google.com/drive/folders/107t3kvDu1PlcJGKmyM58TZNelfNs7lFd" target="_blank" rel="noopener">05_GLF Book Cover Design Competition (2025) ↗</a><p>Files of the 2025 Giant Lantern Festival coffee-table book cover competition: entries, the grand winner, assessment framework and score sheets.</p><div class="sub">All Entries · The Grand Winner (Jyg Irish Paras) · Winner Announcement & Framework of Assessment · How Winners Were Evaluated · Assessment Pipeline · Scoresheet</div></div><div class="f"><a class="t" href="https://drive.google.com/drive/folders/1cB48QmwoxzEUMappzeoco430ZSUgxtZ0" target="_blank" rel="noopener">06_Community Surveys, Outreach & Heritage Forms ↗</a><p>The numbered community questionnaires and their response sheets, with the Lubenas outreach trackers.</p><div class="sub">Survey 1: Giant Lantern Festival (form + responses) · Survey 2: Lantern-Making (form + responses) · Lubenas Outreach Email Tracker · Lubenas Transcription Outreach Tracker</div></div></div>
+      <p class="note">The links open in Google Drive for anyone the folders are shared with. Sign in as rustonbanaljunior@gmail.com for full access. The catalogue of individual records follows below.</p></div>
      <div class="tools"><input class="search" id="q-src" type="search" placeholder="Search titles…" aria-label="Search sources"><span id="series-chips"></span></div>
      <div class="cards" id="src-cards"></div>
      <button class="more" id="src-more" hidden>Show more records</button>
@@ -569,7 +592,7 @@ footer .wrap{max-width:1240px}
   <div class="rightsfull" id="rights">
   <h4>Copyright and terms of use</h4>
   <ol>
-   <li><b>Ownership.</b> All photographs and videos in this database, and in the linked Google Photos album, are original works of photographer Ruston Ocampo Banal Jr., made in the course of the 2024–2025 research on the giant lantern (parul) tradition. © 2024–2026 Ruston Ocampo Banal Jr. All rights reserved.</li>
+   <li><b>Ownership.</b> All photographs and videos in this database, and in the linked Google Photos album, are original works of photographer Ruston Ocampo Banal Jr., made in the course of the 2024–2025 research on the giant lantern (parul) tradition. The exception is the four event photographs of 11 August 2024, which are credited to the Arts, Culture &amp; Tourism Office of Pampanga (ACTOP) and remain the property of their owner. © 2024–2026 Ruston Ocampo Banal Jr. All rights reserved.</li>
    <li><b>Legal protection.</b> Photographic and audiovisual works are protected under Republic Act No. 8293, the Intellectual Property Code of the Philippines, as amended by Republic Act No. 10372 (Sec. 172). Protection begins when a work is created. It does not depend on registration, and publication online does not remove it.</li>
    <li><b>Public access is not a licence.</b> The album is shared publicly so that the research can be viewed and checked. Viewing does not transfer or waive any right. Without prior written permission you may not download for reuse, copy, reproduce, publish, print, exhibit, broadcast or post these works on social media or any website. This includes use in theses, reports, presentations, publications, nomination dossiers, news and commercial material. You also may not edit, crop or alter them, remove credits or metadata, or use them to train AI systems.</li>
    <li><b>Attribution.</b> The photographer has the moral right to be named as author (Sec. 193). Any permitted use must carry the credit line: <i>Photo: Ruston Ocampo Banal Jr., Pamangawang Parul A Maragul research archive (2024).</i> Crediting the photographer does not replace permission.</li>
@@ -1024,8 +1047,9 @@ function renderUnesco(){
  $('#lb').addEventListener('click',e=>{if(e.target.closest('.lbx')||e.target===$('#lb')){$('#lb').hidden=true;GAL[gi].focus()}else if(e.target.closest('.lbp'))showLb(gi-1);else if(e.target.closest('.lbn'))showLb(gi+1)});
  document.addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape'){$('#lb').hidden=true;GAL[gi].focus()}if(e.key==='ArrowLeft')showLb(gi-1);if(e.key==='ArrowRight')showLb(gi+1)});
  // filmstrip
- $('#strip').innerHTML=FRAMES.map((f,i)=>`<button class="frame" data-f="${f[0]}" aria-pressed="${i===0}"><div class="n">${f[0]}</div><div class="c">${esc(f[1])}</div><div class="s">${f[0]}_${esc(f[1].replace(/ /g,'_'))}.png</div></button>`).join('');
- const pickF=k=>{document.querySelectorAll('.frame').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));$('#framecap').innerHTML=`<b class="mono">${esc(k)}</b> · ${esc(FRAMENOTE[k])} <a href="https://drive.google.com/drive/folders/1QgjXKXcI9wW_UCYpQbVH4keT61lWF4w3" target="_blank" rel="noopener">Open the Photos folder ↗</a>`};
+ const FRAMEID=["1p6fvQ3RdI43rxJpHHnsUlwMY-waHCsPa", "1CMElui_fv3Vz7TB_znSNQiFsZEuRL7H6", "1vgP8_1cYsr1nO-SyFvi83R8GBta-VVEi", "1y2G4sNBmF56TkdNiYieZF67pTDMDQZjW", "1G0w2Ew80k8TjtRtrKnWu6bOz01sWkck-", "1ASVHhrPuBI5sOvHZ-10DIhOmkkOXq6wP", "1C_-39AfSPtP5_grdggo5PLOBqpqhiaxD", "1k8YeKyf8N_xcO_TH5scduiHr1PIIU6nO", "1RH1rYeG8QoRfrywNaNGxX3DvgQT46DGE", "19CiG5PO68rpLU5y94_cL7ZFULZ5e--5R"];
+ $('#strip').innerHTML=FRAMES.map((f,i)=>`<button class="frame" data-f="${f[0]}" aria-pressed="${i===0}"><img class="th" src="img/nom-${f[0]}.jpg" alt="${esc(f[1])}" loading="lazy"><div class="n">${f[0]}</div><div class="c">${esc(f[1])}</div><div class="s">${f[0]}_${esc(f[1].replace(/ /g,'_'))}.png</div></button>`).join('');
+ const pickF=k=>{document.querySelectorAll('.frame').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===k));const i=+k-1;$('#framecap').innerHTML=`<div class="framebig"><img src="img/nom-${k}.jpg" alt="${esc(FRAMES[i][1])}"><div><b class="mono">${esc(k)} · ${esc(FRAMES[i][1])}</b><p>${esc(FRAMENOTE[k])}</p><p class="note">Photo: Ruston Ocampo Banal Jr., December 2024 · © All rights reserved · Submitted with Form ICH-07-photo.</p><p><a href="https://drive.google.com/file/d/${FRAMEID[i]}/view" target="_blank" rel="noopener">Open the full-size file ↗</a> · <a href="https://drive.google.com/drive/folders/1QgjXKXcI9wW_UCYpQbVH4keT61lWF4w3" target="_blank" rel="noopener">Photos folder ↗</a></p></div></div>`};
  $('#strip').addEventListener('click',e=>{const b=e.target.closest('.frame');if(b)pickF(b.dataset.f)});pickF('01');
  // tree
  const li=it=>{if(typeof it==='string')return `<li class="fi">· ${esc(it)}</li>`;return `<li><button class="fo" aria-expanded="false">${esc(it.n)}</button>${it.u?`<a href="${esc(it.u)}" target="_blank" rel="noopener">open ↗</a>`:''}<ul hidden>${it.c.map(li).join('')}</ul></li>`};
