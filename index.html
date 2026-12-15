@@ -398,7 +398,7 @@ footer .wrap{max-width:1240px}
    <p class="hby">By Ruston Ocampo Banal Jr</p>
    <p class="hlede">The documents, people, places, materials and field photographs behind the study of the parul, the Lubenas novena procession and the giant lanterns of San Fernando, and the nomination of giant lantern-making to UNESCO.</p>
    <div class="stats" id="stats"></div>
-   <p class="hcredit"><span>Partners · ACTOP Pampanga · NCCA · UNACOM</span><span>Content 1746–2026</span></p>
+   <p class="hcredit"><span>Partners · ACTOP Pampanga · NCCA</span><span>Content 1746–2026</span></p>
   </div>
   <div class="hero-art" aria-hidden="true"><svg id="bigparol" viewBox="0 0 400 400"></svg></div>
  </div>
@@ -445,7 +445,7 @@ footer .wrap{max-width:1240px}
       <div class="todo">
        <h4>Still to be documented</h4>
        <ul>
-        <li>Proposed TOR with workplan and timeline, as e-mailed to UNACOM</li>
+        <li>Proposed TOR with workplan and timeline</li>
         <li>The signed contract, its fee, and the paying office</li>
         <li>Proof of payment in 2025</li>
        </ul>
@@ -977,8 +977,8 @@ const TREE=[
 const TERMS=[
  ["Contract","His contract is to be discussed together with a provincial government representative; Mike Guina Castaneda is asked to take this role."],
  ["Guidance","NCCA guidance on the details is to be sought through Ms Renee."],
- ["Payment","The understanding is that payment for the writing service will be made in 2025 (addressed to SG Ivan Henares)."],
- ["Next step","The provincial government and Ruston propose a TOR with workplan and timeline, e-mailed to unacom@dfa.gov.ph, as the basis for consulting Ms Renee."]
+ ["Payment","The understanding is that payment for the writing service will be made in 2025."],
+ ["Next step","The provincial government and Ruston propose a TOR with workplan and timeline as the basis for consulting Ms Renee."]
 ];
 function renderUnesco(){
  $('#terms').innerHTML=TERMS.map(t=>`<li><b>${esc(t[0])}</b>${esc(t[1])}</li>`).join('');document.querySelectorAll('#terms li').forEach((l,i)=>RM?l.classList.add('in'):setTimeout(()=>l.classList.add('in'),300+i*220));
